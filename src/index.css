@@ -1,0 +1,283 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Element category colors */
+    --alkali-metal: 0 85% 60%;
+    --alkali-metal-bg: 0 85% 95%;
+    --alkaline-earth: 25 95% 53%;
+    --alkaline-earth-bg: 25 95% 93%;
+    --transition-metal: 217 91% 60%;
+    --transition-metal-bg: 217 91% 95%;
+    --post-transition: 187 85% 43%;
+    --post-transition-bg: 187 85% 93%;
+    --metalloid: 142 71% 45%;
+    --metalloid-bg: 142 71% 93%;
+    --nonmetal: 262 83% 58%;
+    --nonmetal-bg: 262 83% 95%;
+    --halogen: 330 81% 60%;
+    --halogen-bg: 330 81% 95%;
+    --noble-gas: 199 89% 48%;
+    --noble-gas-bg: 199 89% 93%;
+    --lanthanide: 43 96% 56%;
+    --lanthanide-bg: 43 96% 93%;
+    --actinide: 24 75% 50%;
+    --actinide-bg: 24 75% 93%;
+    --unknown: 220 14% 50%;
+    --unknown-bg: 220 14% 93%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(262 83% 58%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 40% 98%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(222 47% 11% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(222 47% 11% / 0.1), 0 2px 4px -2px hsl(222 47% 11% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(222 47% 11% / 0.1), 0 4px 6px -4px hsl(222 47% 11% / 0.1);
+    --shadow-glow: 0 0 20px hsl(217 91% 60% / 0.3);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 212 27% 84%;
+
+    /* Element category colors for dark mode */
+    --alkali-metal-bg: 0 85% 20%;
+    --alkaline-earth-bg: 25 95% 20%;
+    --transition-metal-bg: 217 91% 20%;
+    --post-transition-bg: 187 85% 20%;
+    --metalloid-bg: 142 71% 20%;
+    --nonmetal-bg: 262 83% 20%;
+    --halogen-bg: 330 81% 20%;
+    --noble-gas-bg: 199 89% 20%;
+    --lanthanide-bg: 43 96% 20%;
+    --actinide-bg: 24 75% 20%;
+    --unknown-bg: 220 14% 20%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .element-cell {
+    @apply relative cursor-pointer transition-all duration-200 ease-out;
+    @apply hover:scale-110 hover:z-10 hover:shadow-lg;
+  }
+
+  .element-alkali-metal {
+    @apply bg-[hsl(var(--alkali-metal-bg))] border-[hsl(var(--alkali-metal))];
+  }
+
+  .element-alkaline-earth {
+    @apply bg-[hsl(var(--alkaline-earth-bg))] border-[hsl(var(--alkaline-earth))];
+  }
+
+  .element-transition-metal {
+    @apply bg-[hsl(var(--transition-metal-bg))] border-[hsl(var(--transition-metal))];
+  }
+
+  .element-post-transition {
+    @apply bg-[hsl(var(--post-transition-bg))] border-[hsl(var(--post-transition))];
+  }
+
+  .element-metalloid {
+    @apply bg-[hsl(var(--metalloid-bg))] border-[hsl(var(--metalloid))];
+  }
+
+  .element-nonmetal {
+    @apply bg-[hsl(var(--nonmetal-bg))] border-[hsl(var(--nonmetal))];
+  }
+
+  .element-halogen {
+    @apply bg-[hsl(var(--halogen-bg))] border-[hsl(var(--halogen))];
+  }
+
+  .element-noble-gas {
+    @apply bg-[hsl(var(--noble-gas-bg))] border-[hsl(var(--noble-gas))];
+  }
+
+  .element-lanthanide {
+    @apply bg-[hsl(var(--lanthanide-bg))] border-[hsl(var(--lanthanide))];
+  }
+
+  .element-actinide {
+    @apply bg-[hsl(var(--actinide-bg))] border-[hsl(var(--actinide))];
+  }
+
+  .element-unknown {
+    @apply bg-[hsl(var(--unknown-bg))] border-[hsl(var(--unknown))];
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-hero);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes orbit {
+    from {
+      transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg);
+    }
+  }
+
+  .orbit-animation {
+    animation: orbit var(--orbit-duration, 2s) linear infinite;
+  }
+}
